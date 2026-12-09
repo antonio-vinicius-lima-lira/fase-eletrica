@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fase Elétrica | Materiais elétricos e serviços em São Luís</title>
+<meta name="description" content="Loja de materiais elétricos e serviços de instalação, manutenção e quadros de distribuição em São Luís - MA. Projeto conceito para portfólio.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<style>
+:root{
+  --tinta:#13233F;      /* azul de quadro, texto e fundos escuros */
+  --placa:#E9EDF1;      /* cinza de placa de gesso, fundo claro */
+  --branco:#FFFFFF;
+  --aviso:#F2B705;      /* amarelo de etiqueta de segurança, só para ações */
+  --neutro:#3D8FD1;     /* azul-claro do fio neutro */
+  --terra:#2E9E4F;      /* verde do fio terra */
+  --fase:#C8312B;       /* vermelho do fio fase */
+  --cinza:#5B6878;
+  --linha:#C9D1DA;
+  --raio:6px;
+  --fonte:"Archivo Variable","Archivo","Arial Narrow",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font-family:var(--fonte);font-size:17px;line-height:1.55;color:var(--tinta);background:var(--placa);font-stretch:100%}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--aviso);outline-offset:3px}
+.container{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-stretch:75%;font-weight:800;line-height:1.02;letter-spacing:-.01em}
+h1{font-size:clamp(2.6rem,6vw,4.6rem)}
+h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.6rem}
+h3{font-size:1.35rem;font-stretch:85%;line-height:1.15}
+p.intro{max-width:58ch;color:var(--cinza);font-size:1.08rem}
+
+/* faixa de fios: o motivo visual da marca */
+.fios{display:flex;height:8px}
+.fios span{flex:1}
+.fios .f1{background:var(--fase)}.fios .f2{background:#8A5A35}.fios .f3{background:var(--neutro)}
+.fios .f4{background:repeating-linear-gradient(135deg,var(--terra) 0 10px,var(--aviso) 10px 20px)}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:inherit;font-weight:700;font-stretch:90%;
+  padding:.85rem 1.3rem;border-radius:var(--raio);border:2px solid transparent;text-decoration:none;cursor:pointer}
+.btn-acao{background:var(--aviso);color:var(--tinta)}
+.btn-acao:hover{background:#FFC928}
+.btn-linha{border-color:currentColor;color:inherit;background:transparent}
+.btn-linha:hover{background:rgba(255,255,255,.08)}
+
+/* topo */
+header.topo{background:var(--tinta);color:var(--branco);position:sticky;top:0;z-index:20}
+.topo .container{display:flex;align-items:center;justify-content:space-between;height:68px}
+.marca{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:800;font-stretch:75%;font-size:1.5rem;letter-spacing:.01em}
+.marca svg{width:30px;height:30px}
+nav.menu ul{display:flex;gap:1.6rem;list-style:none}
+nav.menu a{text-decoration:none;font-weight:600;opacity:.85}
+nav.menu a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--aviso)}
+.topo .btn{padding:.6rem 1rem}
+.abrir-menu{display:none;background:none;border:2px solid rgba(255,255,255,.4);color:#fff;border-radius:var(--raio);padding:.45rem .7rem;font:inherit;font-weight:700;cursor:pointer}
+
+/* hero */
+.hero{background:var(--tinta);color:var(--branco);padding:4.5rem 0 5rem;overflow:hidden}
+.hero .container{display:grid;grid-template-columns:1.05fr 1fr;gap:3.5rem;align-items:center}
+.hero p.sub{font-size:1.15rem;color:#C7D2E2;max-width:46ch;margin:1.3rem 0 2rem}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero .fatos{display:flex;flex-wrap:wrap;gap:1.8rem;margin-top:2.6rem;color:#C7D2E2;font-size:.95rem}
+.hero .fatos strong{display:block;color:#fff;font-size:1.05rem}
+
+/* o quadro de distribuição interativo */
+.quadro{background:#D7DDE4;border-radius:10px;padding:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);color:var(--tinta)}
+.quadro-topo{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-stretch:85%;font-size:.9rem;margin-bottom:12px;color:#3A4757}
+.quadro-topo .status{display:flex;align-items:center;gap:.4rem}
+.led{width:10px;height:10px;border-radius:50%;background:#8A96A3;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.quadro.ligado .led{background:#3BD16F;box-shadow:0 0 8px #3BD16F}
+.trilho{background:#EEF1F4;border:1px solid #B8C1CB;border-radius:6px;padding:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.disjuntor{font:inherit;color:inherit;background:#FAFBFC;border:1px solid #AEB8C3;border-radius:5px;padding:10px 6px 9px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-height:132px}
+.disjuntor:hover{border-color:var(--tinta)}
+.alavanca{width:22px;height:46px;border-radius:4px;background:#C4CCD5;position:relative;box-shadow:inset 0 0 0 1px #9AA5B1}
+.alavanca::after{content:"";position:absolute;left:3px;right:3px;height:20px;bottom:3px;border-radius:3px;background:#4A5563;transition:bottom .18s ease,background .18s}
+.disjuntor[aria-pressed="true"] .alavanca::after{bottom:23px;background:var(--fase)}
+.disjuntor .amp{font-size:.72rem;font-weight:700;color:#6B7785}
+.disjuntor .nome{font-size:.8rem;font-weight:700;line-height:1.15;font-stretch:85%}
+.disjuntor[aria-pressed="true"]{border-color:var(--tinta);box-shadow:inset 0 -3px 0 var(--aviso)}
+.etiqueta{margin-top:12px;background:#fff;border-radius:6px;padding:16px 18px;border-left:6px solid var(--aviso);min-height:150px}
+.etiqueta h3{margin-bottom:.35rem}
+.etiqueta p{color:#3F4B5A;font-size:.96rem}
+.etiqueta ul{margin-top:.6rem;padding-left:1.1rem;color:#3F4B5A;font-size:.93rem}
+.dica-quadro{margin-top:10px;font-size:.85rem;color:#C7D2E2}
+
+/* seções */
+section{padding:5.5rem 0}
+.cabeca{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.6rem;flex-wrap:wrap}
+
+/* produtos */
+.produtos{background:var(--branco)}
+.lista-produtos{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha)}
+.produto{padding:1.6rem 1.4rem 1.8rem 0;border-bottom:1px solid var(--linha);display:grid;grid-template-columns:44px 1fr;gap:1rem}
+.produto:nth-child(3n+2),.produto:nth-child(3n+3){padding-left:1.4rem;border-left:1px solid var(--linha)}
+.produto svg{width:40px;height:40px}
+.produto p{color:var(--cinza);font-size:.95rem;margin-top:.3rem}
+.nota-loja{margin-top:2rem;display:flex;flex-wrap:wrap;gap:1rem 2.5rem;color:var(--cinza)}
+.nota-loja strong{color:var(--tinta)}
+
+/* como funciona */
+.etapas{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;counter-reset:etapa}
+.etapa{position:relative;padding-top:3.6rem}
+.etapa::before{counter-increment:etapa;content:counter(etapa);position:absolute;top:0;left:0;width:2.6rem;height:2.6rem;border-radius:50%;
+  background:var(--tinta);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.15rem}
+.etapa::after{content:"";position:absolute;top:1.3rem;left:3.2rem;right:-1rem;height:2px;background:var(--linha)}
+.etapa:last-child::after{display:none}
+.etapa p{color:var(--cinza);margin-top:.4rem;font-size:.97rem}
+
+/* garantias */
+.garantias{background:var(--tinta);color:#fff}
+.garantias .grade{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.garantias p.intro{color:#C7D2E2}
+.garantias ul{list-style:none;display:grid;gap:1.2rem}
+.garantias li{display:grid;grid-template-columns:26px 1fr;gap:.9rem}
+.garantias li svg{width:24px;height:24px;margin-top:3px}
+.garantias li span{color:#C7D2E2;display:block;font-size:.96rem}
+
+/* orçamento */
+.orcamento .grade{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.5rem;align-items:start}
+.contato-lista{list-style:none;margin-top:1.8rem;display:grid;gap:1rem}
+.contato-lista li{display:grid;grid-template-columns:120px 1fr;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--linha)}
+.contato-lista b{font-stretch:85%}
+form.form{background:#fff;padding:2rem;border-radius:10px;border:1px solid var(--linha);display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.campo{display:grid;gap:.35rem;align-content:start}
+.campo.inteiro{grid-column:1/-1}
+label{font-weight:700;font-size:.92rem}
+input,select,textarea{font:inherit;font-size:1rem;color:var(--tinta);padding:.75rem .85rem;border:1.5px solid #AEB8C3;border-radius:var(--raio);background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--tinta);box-shadow:0 0 0 3px rgba(242,183,5,.55)}
+textarea{min-height:110px;resize:vertical}
+.erro{color:var(--fase);font-size:.85rem;min-height:1em}
+[aria-invalid="true"]{border-color:var(--fase)}
+.form .btn{justify-self:start;white-space:nowrap;grid-column:1/-1}
+.confirmacao{grid-column:1/-1;display:none;background:#E8F6EC;border-left:5px solid var(--terra);padding:1rem 1.2rem;border-radius:6px}
+.confirmacao.visivel{display:block}
+
+/* dúvidas */
+.duvidas{background:var(--branco)}
+.duvidas .grade{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem}
+details{border-bottom:1px solid var(--linha)}
+summary{cursor:pointer;list-style:none;padding:1.2rem 2.5rem 1.2rem 0;font-weight:700;font-size:1.08rem;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:.3rem;top:50%;transform:translateY(-50%);font-size:1.6rem;font-weight:400;color:var(--cinza)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 1.3rem;color:var(--cinza);max-width:62ch}
+
+/* rodapé */
+footer{background:var(--tinta);color:#C7D2E2;padding:3.5rem 0 2rem;font-size:.95rem}
+footer .grade{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;margin-bottom:2.5rem}
+footer h3{color:#fff;font-size:1.05rem;margin-bottom:.8rem}
+footer ul{list-style:none;display:grid;gap:.45rem}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.conceito{border-top:1px solid rgba(255,255,255,.15);padding-top:1.4rem;font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+.whats{position:fixed;right:18px;bottom:18px;z-index:30;background:#1FAF55;color:#fff;border-radius:999px;padding:.8rem 1.1rem;font-weight:700;
+  text-decoration:none;display:flex;align-items:center;gap:.5rem;box-shadow:0 10px 25px -8px rgba(0,0,0,.45)}
+.whats svg{width:22px;height:22px}
+
+/* responsivo */
+@media (max-width:980px){
+  .hero .container,.garantias .grade,.orcamento .grade,.duvidas .grade{grid-template-columns:1fr}
+  .lista-produtos{grid-template-columns:1fr 1fr}
+  .produto:nth-child(n){padding-left:0;border-left:0}
+  .produto:nth-child(2n){padding-left:1.4rem;border-left:1px solid var(--linha)}
+  .etapas{grid-template-columns:1fr 1fr;row-gap:2.4rem}
+  .etapa:nth-child(2)::after{display:none}
+  footer .grade{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  nav.menu{display:none;position:absolute;top:68px;left:0;right:0;background:var(--tinta);border-top:1px solid rgba(255,255,255,.12)}
+  nav.menu.aberto{display:block}
+  nav.menu ul{flex-direction:column;gap:0;padding:.5rem 20px 1rem}
+  nav.menu a{display:block;padding:.8rem 0}
+  .abrir-menu{display:block}
+  .topo .btn-acao{display:none}
+  .hero{padding:3rem 0 3.5rem}
+  .trilho{grid-template-columns:repeat(4,1fr);gap:6px;padding:8px}
+  .disjuntor{min-height:112px;padding:8px 3px}
+  .disjuntor .nome{font-size:.7rem}
+  .alavanca{height:38px;width:18px}
+  .alavanca::after{height:16px}
+  .disjuntor[aria-pressed="true"] .alavanca::after{bottom:19px}
+  section{padding:4rem 0}
+  .lista-produtos{grid-template-columns:1fr}
+  .produto:nth-child(n){padding-left:0;border-left:0;padding-right:0}
+  .etapas{grid-template-columns:1fr}
+  .etapa::after{display:none}
+  form.form{grid-template-columns:1fr;padding:1.4rem}
+  .contato-lista li{grid-template-columns:1fr;gap:.1rem}
+  footer .grade{grid-template-columns:1fr}
+  .whats span{display:none}
+  .whats{padding:.9rem}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="#inicio" aria-label="Fase Elétrica, início">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#F2B705"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#13233F"/></svg>
+      Fase Elétrica
+    </a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#produtos">Loja</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+        <li><a href="#orcamento">Contato</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-acao" href="#orcamento">Pedir orçamento</a>
+    <button class="abrir-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<div class="fios" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="f4"></span></div>
+
+<main id="inicio">
+  <section class="hero" id="servicos" aria-labelledby="titulo">
+    <div class="container">
+      <div>
+        <h1 id="titulo">Material elétrico e eletricista no mesmo lugar.</h1>
+        <p class="sub">Vendemos o material e fazemos a instalação. Atendemos casas, lojas e condomínios em São Luís, com eletricistas próprios e garantia por escrito.</p>
+        <div class="acoes">
+          <a class="btn btn-acao" href="#orcamento">Pedir orçamento</a>
+          <a class="btn btn-linha" href="#produtos">Ver a loja</a>
+        </div>
+        <div class="fatos">
+          <div><strong>Seg. a sáb.</strong>das 7h às 18h</div>
+          <div><strong>Visita técnica</strong>em até 48 horas</div>
+          <div><strong>Garantia</strong>de 90 dias no serviço</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="quadro ligado" id="quadro">
+          <div class="quadro-topo">
+            <span>Quadro de serviços</span>
+            <span class="status"><span class="led" aria-hidden="true"></span><span id="status-texto">Circuito ligado</span></span>
+          </div>
+          <div class="trilho" role="group" aria-label="Escolha um serviço">
+            <button class="disjuntor" data-s="0" aria-pressed="true"><span class="alavanca"></span><span class="amp">10A</span><span class="nome">Iluminação LED</span></button>
+            <button class="disjuntor" data-s="1" aria-pressed="false"><span class="alavanca"></span><span class="amp">20A</span><span class="nome">Tomadas e fiação</span></button>
+            <button class="disjuntor" data-s="2" aria-pressed="false"><span class="alavanca"></span><span class="amp">40A</span><span class="nome">Chuveiro</span></button>
+            <button class="disjuntor" data-s="3" aria-pressed="false"><span class="alavanca"></span><span class="amp">25A</span><span class="nome">Ar-condi&shy;cionado</span></button>
+            <button class="disjuntor" data-s="4" aria-pressed="false"><span class="alavanca"></span><span class="amp">63A</span><span class="nome">Quadro e disjuntores</span></button>
+            <button class="disjuntor" data-s="5" aria-pressed="false"><span class="alavanca"></span><span class="amp">50A</span><span class="nome">Padrão de entrada</span></button>
+            <button class="disjuntor" data-s="6" aria-pressed="false"><span class="alavanca"></span><span class="amp">32A</span><span class="nome">Lojas e condo&shy;mínios</span></button>
+            <button class="disjuntor" data-s="7" aria-pressed="false"><span class="alavanca"></span><span class="amp">16A</span><span class="nome">Vistoria e reparo</span></button>
+          </div>
+          <div class="etiqueta" aria-live="polite" id="etiqueta"></div>
+        </div>
+        <p class="dica-quadro">Toque em um disjuntor para ver o que fazemos em cada serviço.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="produtos" id="produtos" aria-labelledby="t-produtos">
+    <div class="container">
+      <div class="cabeca">
+        <div>
+          <h2 id="t-produtos">A loja</h2>
+          <p class="intro">Material de marcas certificadas pelo Inmetro, com orientação de quem instala todo dia. Se não souber o que comprar, traga a foto ou a lista do eletricista.</p>
+        </div>
+      </div>
+      <div class="lista-produtos">
+        <div class="produto">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#13233F" stroke-width="3"/><circle cx="20" cy="20" r="8" fill="none" stroke="#C8312B" stroke-width="3"/><circle cx="20" cy="20" r="2.5" fill="#13233F"/></svg>
+          <div><h3>Fios e cabos</h3><p>Rolos de 1,5 a 10 mm² e venda por metro, cabos PP e flexíveis.</p></div>
+        </div>
+        <div class="produto">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="5" width="16" height="30" rx="2" fill="none" stroke="#13233F" stroke-width="3"/><rect x="17" y="10" width="6" height="11" rx="1" fill="#C8312B"/></svg>
+          <div><h3>Disjuntores, DR e DPS</h3><p>Monopolares, bipolares e tripolares, interruptor DR e protetor contra surtos.</p></div>
+        </div>
+        <div class="produto">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="4" fill="none" stroke="#13233F" stroke-width="3"/><circle cx="16" cy="20" r="2.2" fill="#13233F"/><circle cx="24" cy="20" r="2.2" fill="#13233F"/><circle cx="20" cy="26" r="2.2" fill="#2E9E4F"/></svg>
+          <div><h3>Tomadas e interruptores</h3><p>Linhas populares e de acabamento, em branco, preto e cores.</p></div>
+        </div>
+        <div class="produto">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5a10 10 0 0 0-6 18v4h12v-4A10 10 0 0 0 20 5z" fill="none" stroke="#13233F" stroke-width="3"/><path d="M15 31h10M16 35h8" stroke="#F2B705" stroke-width="3" stroke-linecap="round"/></svg>
+          <div><h3>Iluminação LED</h3><p>Lâmpadas, painéis, spots, fitas e refletores para área externa.</p></div>
+        </div>
+        <div class="produto">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 26h14a4 4 0 0 0 4-4V8" fill="none" stroke="#13233F" stroke-width="3"/><path d="M4 32h18a10 10 0 0 0 10-10V8" fill="none" stroke="#3D8FD1" stroke-width="3"/></svg>
+          <div><h3>Eletrodutos e caixas</h3><p>Corrugados, rígidos, conduletes, caixas 4x2 e 4x4.</p></div>
+        </div>
+        <div class="produto">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 24 16M24 16l4-8 4 4-8 4" fill="none" stroke="#13233F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 34l4-4" stroke="#C8312B" stroke-width="5" stroke-linecap="round"/></svg>
+          <div><h3>Ferramentas e EPIs</h3><p>Alicates, multímetros, luvas isolantes e fitas.</p></div>
+        </div>
+      </div>
+      <div class="nota-loja">
+        <p><strong>Retirada na loja</strong> no mesmo dia</p>
+        <p><strong>Entrega</strong> em São Luís e São José de Ribamar</p>
+        <p><strong>Pagamento</strong> em Pix, cartão ou boleto para empresas</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona" aria-labelledby="t-como">
+    <div class="container">
+      <div class="cabeca">
+        <div>
+          <h2 id="t-como">Como funciona o serviço</h2>
+          <p class="intro">Você sabe o valor antes de começarmos, e o material sai da nossa loja.</p>
+        </div>
+      </div>
+      <ol class="etapas" role="list">
+        <li class="etapa"><h3>Peça o orçamento</h3><p>Pelo formulário ou WhatsApp, com fotos do local se puder.</p></li>
+        <li class="etapa"><h3>Visita técnica</h3><p>Um eletricista vai até você em até 48 horas e mede o que precisa ser feito.</p></li>
+        <li class="etapa"><h3>Proposta fechada</h3><p>Você recebe o valor do serviço e a lista de material, sem surpresa no fim.</p></li>
+        <li class="etapa"><h3>Instalação e garantia</h3><p>Fazemos o serviço, testamos cada circuito e entregamos a garantia por escrito.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="garantias" aria-labelledby="t-garantias">
+    <div class="container grade">
+      <div>
+        <h2 id="t-garantias">Instalação segura, dentro da norma</h2>
+        <p class="intro">Seguimos a NBR 5410, a norma brasileira de instalações elétricas de baixa tensão. Isso evita curto, choque e disjuntor desarmando sem motivo.</p>
+      </div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6" fill="none" stroke="#F2B705" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Eletricistas próprios</b><span>Equipe treinada e com certificado NR-10, sem terceirizar.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6" fill="none" stroke="#F2B705" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Garantia de 90 dias</b><span>Se algo do serviço falhar nesse prazo, voltamos sem custo.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6" fill="none" stroke="#F2B705" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Material certificado</b><span>Só usamos produtos com selo do Inmetro.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6" fill="none" stroke="#F2B705" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Obra limpa</b><span>Protegemos móveis e piso e levamos o entulho do serviço.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="orcamento" id="orcamento" aria-labelledby="t-orcamento">
+    <div class="container grade">
+      <div>
+        <h2 id="t-orcamento">Peça seu orçamento</h2>
+        <p class="intro">Conte o que precisa. Respondemos pelo WhatsApp em até 1 dia útil.</p>
+        <ul class="contato-lista">
+          <li><b>Loja</b><span>Av. Exemplo, 1200, Cohama, São Luís - MA</span></li>
+          <li><b>Horário</b><span>Segunda a sábado, das 7h às 18h</span></li>
+          <li><b>WhatsApp</b><span>(98) 90000-0000</span></li>
+          <li><b>E-mail</b><span>contato@faseeletrica.exemplo</span></li>
+        </ul>
+      </div>
+
+      <form class="form" id="form" novalidate>
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" autocomplete="name" required>
+          <span class="erro" id="erro-nome"></span>
+        </div>
+        <div class="campo">
+          <label for="whats">WhatsApp</label>
+          <input id="whats" name="whats" inputmode="tel" autocomplete="tel" placeholder="(98) 9 0000-0000" required>
+          <span class="erro" id="erro-whats"></span>
+        </div>
+        <div class="campo">
+          <label for="tipo">Serviço</label>
+          <select id="tipo" name="tipo">
+            <option>Iluminação LED</option>
+            <option>Tomadas e fiação</option>
+            <option>Chuveiro</option>
+            <option>Ar-condicionado</option>
+            <option>Quadro e disjuntores</option>
+            <option>Padrão de entrada</option>
+            <option>Lojas e condomínios</option>
+            <option>Vistoria e reparo</option>
+            <option>Só quero comprar material</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="bairro">Bairro</label>
+          <input id="bairro" name="bairro" placeholder="Ex.: Renascença">
+          <span class="erro"></span>
+        </div>
+        <div class="campo inteiro">
+          <label for="msg">O que você precisa?</label>
+          <textarea id="msg" name="msg" placeholder="Ex.: o disjuntor do chuveiro desarma toda vez que ligo no quente."></textarea>
+        </div>
+        <button class="btn btn-acao" type="submit">Enviar pedido de orçamento</button>
+        <div class="confirmacao" id="confirmacao" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="duvidas" id="duvidas" aria-labelledby="t-duvidas">
+    <div class="container grade">
+      <div>
+        <h2 id="t-duvidas">Dúvidas comuns</h2>
+        <p class="intro">Não achou sua resposta? Pergunte pelo WhatsApp.</p>
+      </div>
+      <div>
+        <details><summary>A visita técnica é cobrada?</summary><p>Não, se você fechar o serviço com a gente. Se não fechar, cobramos apenas o deslocamento, informado antes da visita.</p></details>
+        <details><summary>Posso comprar o material em outro lugar?</summary><p>Pode. Nesse caso, conferimos o material antes de instalar e a garantia cobre só a mão de obra.</p></details>
+        <details><summary>Meu disjuntor desarma sozinho. O que pode ser?</summary><p>Geralmente é sobrecarga no circuito, fiação fina demais ou um aparelho com defeito. Não troque por um disjuntor maior sem avaliação: isso pode esquentar a fiação. Peça uma vistoria.</p></details>
+        <details><summary>Vocês atendem empresas e condomínios?</summary><p>Sim. Fazemos manutenção preventiva com visitas programadas e emitimos nota fiscal de serviço.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="grade">
+      <div>
+        <a class="marca" href="#inicio" style="color:#fff">
+          <svg viewBox="0 0 32 32" aria-hidden="true" width="30" height="30"><rect width="32" height="32" rx="6" fill="#F2B705"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#13233F"/></svg>
+          Fase Elétrica
+        </a>
+        <p style="margin-top:.8rem;max-width:36ch">Materiais elétricos e serviços de instalação e manutenção em São Luís - MA.</p>
+      </div>
+      <div>
+        <h3>Navegação</h3>
+        <ul><li><a href="#servicos">Serviços</a></li><li><a href="#produtos">Loja</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
+      </div>
+      <div>
+        <h3>Atendimento</h3>
+        <ul><li>Seg. a sáb., 7h às 18h</li><li>(98) 90000-0000</li><li><a href="#orcamento">Pedir orçamento</a></li></ul>
+      </div>
+    </div>
+    <div class="conceito">
+      <span>Projeto conceito: empresa, endereço e contatos fictícios, criados para portfólio.</span>
+      <span>Desenvolvido por Antônio Vinicius Lima Lira</span>
+    </div>
+  </div>
+</footer>
+
+<a class="whats" href="#orcamento" aria-label="Falar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script>
+(function(){
+  var servicos=[
+    {t:"Iluminação LED",d:"Troca de lâmpadas antigas por LED, spots, painéis, fitas de LED e iluminação de fachada e jardim.",i:["Projeto de iluminação por cômodo","Conta de luz menor","Instalação de sensores de presença"]},
+    {t:"Tomadas e fiação",d:"Pontos novos de tomada e interruptor, troca de fiação antiga e adequação ao padrão de três pinos.",i:["Fios na bitola certa para cada circuito","Aterramento das tomadas","Reforma sem quebrar mais que o necessário"]},
+    {t:"Chuveiro",d:"Instalação e troca de chuveiro elétrico, com fiação e disjuntor exclusivos para ele.",i:["Fim do chuveiro que desarma o disjuntor","Conferência da potência do aparelho","Proteção com DR contra choque"]},
+    {t:"Ar-condicionado",d:"Ponto elétrico dedicado para split e janela, com disjuntor próprio e cabo dimensionado.",i:["Circuito exclusivo para cada aparelho","Tomada ou ligação direta","Atendemos junto com o seu instalador"]},
+    {t:"Quadro e disjuntores",d:"Montagem de quadro novo, troca de disjuntores antigos e organização dos circuitos.",i:["Instalação de DR e DPS","Identificação de cada circuito","Quadro dimensionado para a casa crescer"]},
+    {t:"Padrão de entrada",d:"Montagem do padrão para ligação nova ou aumento de carga, de acordo com as regras da concessionária.",i:["Poste, caixa de medição e aterramento","Orientação sobre a documentação","Acompanhamento até a ligação"]},
+    {t:"Lojas e condomínios",d:"Manutenção preventiva e corretiva para comércios, escritórios e áreas comuns de condomínio.",i:["Visitas programadas","Relatório de cada visita","Nota fiscal de serviço"]},
+    {t:"Vistoria e reparo",d:"Diagnóstico de curto-circuito, queda de energia, cheiro de queimado e disjuntor que desarma.",i:["Teste dos circuitos com equipamento","Laudo do que foi encontrado","Reparo no mesmo dia quando possível"]}
+  ];
+  var botoes=document.querySelectorAll('.disjuntor');
+  var etiqueta=document.getElementById('etiqueta');
+  var quadro=document.getElementById('quadro');
+  var statusTexto=document.getElementById('status-texto');
+  function mostrar(n){
+    var s=servicos[n];
+    etiqueta.innerHTML='<h3>'+s.t+'</h3><p>'+s.d+'</p><ul>'+s.i.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+  }
+  botoes.forEach(function(b){
+    b.addEventListener('click',function(){
+      var ja=b.getAttribute('aria-pressed')==='true';
+      botoes.forEach(function(o){o.setAttribute('aria-pressed','false')});
+      if(ja){
+        quadro.classList.remove('ligado');statusTexto.textContent='Circuito desligado';
+        etiqueta.innerHTML='<h3>Tudo desligado</h3><p>Escolha um disjuntor para ver um serviço.</p>';
+        return;
+      }
+      b.setAttribute('aria-pressed','true');
+      quadro.classList.add('ligado');statusTexto.textContent='Circuito ligado';
+      mostrar(+b.dataset.s);
+    });
+  });
+  mostrar(0);
+
+  var btnMenu=document.querySelector('.abrir-menu'),menu=document.getElementById('menu');
+  btnMenu.addEventListener('click',function(){
+    var aberto=menu.classList.toggle('aberto');
+    btnMenu.setAttribute('aria-expanded',aberto);
+    btnMenu.textContent=aberto?'Fechar':'Menu';
+  });
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('aberto');btnMenu.setAttribute('aria-expanded','false');btnMenu.textContent='Menu';})});
+
+  var form=document.getElementById('form');
+  function marcar(campo,msg){
+    var erro=document.getElementById('erro-'+campo.id);
+    campo.setAttribute('aria-invalid',msg?'true':'false');
+    if(erro)erro.textContent=msg||'';
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nome=form.nome,whats=form.whats,ok=true;
+    if(nome.value.trim().length<2){marcar(nome,'Escreva seu nome.');ok=false}else marcar(nome,'');
+    var digitos=whats.value.replace(/\D/g,'');
+    if(digitos.length<10||digitos.length>11){marcar(whats,'Informe o WhatsApp com DDD, só números ou no formato (98) 9 0000-0000.');ok=false}else marcar(whats,'');
+    if(!ok){form.querySelector('[aria-invalid="true"]').focus();return}
+    var c=document.getElementById('confirmacao');
+    c.innerHTML='<b>Pedido de orçamento enviado.</b> Obrigado, '+nome.value.trim().split(' ')[0].replace(/[<>&"]/g,'')+'. Vamos responder pelo WhatsApp em até 1 dia útil.';
+    c.classList.add('visivel');
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
