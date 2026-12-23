@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fase Elétrica | Materiais elétricos e serviços em São Luís</title>
 <meta name="description" content="Loja de materiais elétricos e serviços de instalação, manutenção e quadros de distribuição em São Luís - MA. Projeto conceito para portfólio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23F2B705%22/%3E%3Cpath%20d%3D%22M18%204%208%2018h7l-2%2010%2011-15h-7z%22%20fill%3D%22%2313233F%22/%3E%3C/svg%3E">
+<link rel="canonical" href="https://antonio-vinicius-lima-lira.github.io/fase-eletrica/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://antonio-vinicius-lima-lira.github.io/fase-eletrica/">
+<meta property="og:title" content="Fase Elétrica | Materiais elétricos e serviços">
+<meta property="og:description" content="Quadro de serviços interativo, calculadora de economia com LED e pedido de orçamento. Projeto conceito.">
+<meta property="og:image" content="https://antonio-vinicius-lima-lira.github.io/fase-eletrica/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
 <style>
 :root{
@@ -198,6 +209,22 @@ footer a:hover{color:#fff;text-decoration:underline}
   .whats span{display:none}
   .whats{padding:.9rem}
 }
+
+section{scroll-margin-top:68px}
+/* calculadora de LED */
+.economia{background:var(--branco)}
+.economia .grade{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.economia form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:1.6rem;padding:0;background:none;border:0;box-shadow:none}
+.economia label{display:grid;gap:.35rem;font-weight:700;font-size:.95rem;align-content:end}
+.economia input{font:inherit;font-weight:400;width:100%;min-height:48px;padding:.6rem .8rem;border:1.5px solid #8794A4;border-radius:var(--raio);background:#fff;color:var(--tinta)}
+.conta{background:var(--tinta);color:#fff;border-radius:10px;padding:2rem}
+.conta .valor{font-size:clamp(2.6rem,6vw,4rem);font-weight:800;font-stretch:75%;line-height:1;color:var(--aviso);margin:.4rem 0 1.2rem;font-variant-numeric:tabular-nums}
+.conta dl{display:grid;gap:.6rem}
+.conta dl div{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid rgba(255,255,255,.2);padding-top:.6rem}
+.conta dd{font-weight:700;font-variant-numeric:tabular-nums}
+.conta .btn{margin-top:1.4rem}
+.economia small{display:block;margin-top:1rem;color:var(--cinza);font-size:.9rem}
+@media (max-width:980px){.economia .grade{grid-template-columns:1fr;gap:2rem}}
 </style>
 </head>
 <body>
@@ -301,6 +328,29 @@ footer a:hover{color:#fff;text-decoration:underline}
         <p><strong>Retirada na loja</strong> no mesmo dia</p>
         <p><strong>Entrega</strong> em São Luís e São José de Ribamar</p>
         <p><strong>Pagamento</strong> em Pix, cartão ou boleto para empresas</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="economia" id="economia" aria-labelledby="t-led">
+    <div class="container grade">
+      <div>
+        <h2 id="t-led">Quanto você economiza com LED?</h2>
+        <p class="intro">Troque os números pelos da sua casa ou loja.</p>
+        <form id="calc" onsubmit="return false">
+          <label>Lâmpadas<input name="qtd" type="number" inputmode="numeric" min="1" max="999" value="10"></label>
+          <label>Horas ligadas por dia<input name="horas" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="5"></label>
+          <label>Potência atual (W)<input name="antes" type="number" inputmode="numeric" min="1" max="1000" value="20"></label>
+          <label>Potência do LED (W)<input name="depois" type="number" inputmode="numeric" min="1" max="1000" value="9"></label>
+          <label>Preço do kWh (R$)<input name="tarifa" type="number" inputmode="decimal" min="0" step="0.01" value="1.00"></label>
+        </form>
+        <small>O preço do kWh está na sua conta de luz. O valor inicial é só um exemplo.</small>
+      </div>
+      <div class="conta" aria-live="polite">
+        <p id="led-rotulo">Economia por mês</p>
+        <p class="valor" id="led-mes"></p>
+        <dl><div><dt>Consumo atual</dt><dd id="led-a"></dd></div><div><dt>Consumo com LED</dt><dd id="led-d"></dd></div><div><dt>Economia em um ano</dt><dd id="led-ano"></dd></div></dl>
+        <a class="btn btn-acao" href="#orcamento">Pedir orçamento da troca</a>
       </div>
     </div>
   </section>
@@ -427,7 +477,7 @@ footer a:hover{color:#fff;text-decoration:underline}
     </div>
     <div class="conceito">
       <span>Projeto conceito: empresa, endereço e contatos fictícios, criados para portfólio.</span>
-      <span>Desenvolvido por Antônio Vinicius Lima Lira</span>
+      <span>Desenvolvido por <a href="https://antonio-vinicius-lima-lira.github.io/" style="color:inherit">Antônio Vinicius Lima Lira</a></span>
     </div>
   </div>
 </footer>
@@ -481,6 +531,19 @@ footer a:hover{color:#fff;text-decoration:underline}
   });
   menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('aberto');btnMenu.setAttribute('aria-expanded','false');btnMenu.textContent='Menu';})});
 
+  var calc=document.getElementById('calc');
+  function rs(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+  function kwh(v){return v.toLocaleString('pt-BR',{maximumFractionDigits:1})+' kWh/mês'}
+  function calcular(){
+    function n(k,max){var v=parseFloat(calc[k].value);return isFinite(v)?Math.min(Math.max(v,0),max):0}
+    var h=n('qtd',999)*n('horas',24)*30/1000,a=h*n('antes',1000),d=h*n('depois',1000),e=(a-d)*n('tarifa',99);
+    document.getElementById('led-rotulo').textContent=e<0?'O LED escolhido gasta mais. Confira as potências.':'Economia por mês';
+    document.getElementById('led-mes').textContent=rs(Math.max(e,0));
+    document.getElementById('led-a').textContent=kwh(a);document.getElementById('led-d').textContent=kwh(d);
+    document.getElementById('led-ano').textContent=rs(Math.max(e,0)*12);
+  }
+  calc.addEventListener('input',calcular);calcular();
+
   var form=document.getElementById('form');
   function marcar(campo,msg){
     var erro=document.getElementById('erro-'+campo.id);
@@ -495,7 +558,7 @@ footer a:hover{color:#fff;text-decoration:underline}
     if(digitos.length<10||digitos.length>11){marcar(whats,'Informe o WhatsApp com DDD, só números ou no formato (98) 9 0000-0000.');ok=false}else marcar(whats,'');
     if(!ok){form.querySelector('[aria-invalid="true"]').focus();return}
     var c=document.getElementById('confirmacao');
-    c.innerHTML='<b>Pedido de orçamento enviado.</b> Obrigado, '+nome.value.trim().split(' ')[0].replace(/[<>&"]/g,'')+'. Vamos responder pelo WhatsApp em até 1 dia útil.';
+    c.innerHTML='<b>Pedido preenchido.</b> Obrigado, '+nome.value.trim().split(' ')[0].replace(/[<>&"]/g,'')+'. Este é um site de exemplo, então nada foi enviado.';
     c.classList.add('visivel');
     form.reset();
   });
